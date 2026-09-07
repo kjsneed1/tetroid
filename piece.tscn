@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bn7rq6suy3abq"]
+
+[ext_resource type="Script" uid="uid://d1l7c6x3000f4" path="res://piece.gd" id="1_3makh"]
+[ext_resource type="Texture2D" uid="uid://u288umuns5kr" path="res://images/pieceTextures/Piece texture red.png" id="2_hisf2"]
+
+[node name="Piece" type="Node2D" unique_id=972216248 groups=["pieces"]]
+script = ExtResource("1_3makh")
+
+[node name="UnitRect" type="ColorRect" parent="." unique_id=471590223]
+visible = false
+offset_right = 30.0
+offset_bottom = 30.0
+color = Color(0.80813736, 3.272891e-06, 7.70092e-07, 1)
+
+[node name="TextureSprite" type="Sprite2D" parent="." unique_id=1103155806]
+position = Vector2(14.999999, 14.999999)
+scale = Vector2(0.11718749, 0.11718749)
+texture = ExtResource("2_hisf2")

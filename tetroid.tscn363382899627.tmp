@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b4cg6u4rgwuct"]
+
+[ext_resource type="Script" uid="uid://vk73ajo26kvw" path="res://tetroid.gd" id="1_cqt3l"]
+[ext_resource type="PackedScene" uid="uid://bn7rq6suy3abq" path="res://piece.tscn" id="1_ftj73"]
+
+[node name="Tetroid" type="Node2D" unique_id=803366771]
+script = ExtResource("1_cqt3l")
+
+[node name="Piece" parent="." unique_id=972216248 instance=ExtResource("1_ftj73")]
+
+[node name="Piece2" parent="." unique_id=342122398 instance=ExtResource("1_ftj73")]
+
+[node name="Piece3" parent="." unique_id=1939076860 instance=ExtResource("1_ftj73")]
+
+[node name="Piece4" parent="." unique_id=43469025 instance=ExtResource("1_ftj73")]
+
+[node name="FallTime" type="Timer" parent="." unique_id=1566043946]
+wait_time = 0.5
+autostart = true
+
+[connection signal="piece_stopped" from="Piece" to="." method="_on_piece_stopped"]
+[connection signal="piece_stopped" from="Piece2" to="." method="_on_piece_stopped"]
+[connection signal="piece_stopped" from="Piece3" to="." method="_on_piece_stopped"]
+[connection signal="piece_stopped" from="Piece4" to="." method="_on_piece_stopped"]
+[connection signal="timeout" from="FallTime" to="." method="_on_fall_time_timeout"]
