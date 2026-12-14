@@ -6,12 +6,6 @@
 [node name="Piece" type="Node2D" unique_id=972216248 groups=["pieces"]]
 script = ExtResource("1_3makh")
 
-[node name="UnitRect" type="ColorRect" parent="." unique_id=471590223]
-visible = false
-offset_right = 30.0
-offset_bottom = 30.0
-color = Color(0.80813736, 3.272891e-06, 7.70092e-07, 1)
-
 [node name="TextureSprite" type="Sprite2D" parent="." unique_id=1103155806]
 position = Vector2(14.999999, 14.999999)
 scale = Vector2(0.11718749, 0.11718749)

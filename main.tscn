@@ -1,20 +1,16 @@
 [gd_scene format=3 uid="uid://itf3sbttkypa"]
 
 [ext_resource type="Script" uid="uid://bh4gviwki4rnn" path="res://main.gd" id="1_0xm2m"]
-[ext_resource type="Texture2D" uid="uid://uybuoa68ddyd" path="res://images/forest-background.jpg" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://dir1gmfcbebid" path="res://images/abstract-background.jpg" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://b4cg6u4rgwuct" path="res://tetroid.tscn" id="3_h2yge"]
 
 [node name="Main" type="Node" unique_id=518113384]
 script = ExtResource("1_0xm2m")
 tetroid_scene = ExtResource("3_h2yge")
 
-[node name="Background" type="ColorRect" parent="." unique_id=2039185906]
-offset_right = 1280.0
-offset_bottom = 720.0
-
-[node name="ForestBackground" type="Sprite2D" parent="." unique_id=1961543492]
-position = Vector2(640, 359.99997)
-scale = Vector2(0.1532567, 0.12931034)
+[node name="Background" type="Sprite2D" parent="." unique_id=1961543492]
+position = Vector2(640.5, 358.00003)
+scale = Vector2(0.33359373, 0.33333334)
 texture = ExtResource("3_1bvp3")
 
 [node name="Container" type="ColorRect" parent="." unique_id=1412912779]
@@ -29,4 +25,4 @@ offset_right = 150.0
 offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.05490196, 0.05490196, 0.05490196, 0.4627451)
+color = Color(0.043137256, 0.043137256, 0.043137256, 0.7294118)

@@ -6,6 +6,7 @@ var piece_matrix
 var id
 var chosen_piece
 var unit
+var can_move_down = true
 
 var current_rotation = 0
 
@@ -66,10 +67,41 @@ var tetroid_type_colors = {
 	"Z": 'res://images/pieceTextures/Piece texture red.png',
 }
 
+var turn_left_tests = [
+	[[0,0],[+1,0],[+1,-1],[0,+2],[+1,+2]],
+	[[0,0],[+1,0],[+1,+1],[0,-2],[+1,-2]],
+	[[0,0],[-1,0],[-1,-1],[0,+2],[-1,+2]],
+	[[0,0],[-1,0],[-1,+1],[0,-2],[-1,-2]]
+
+]
+var turn_left_i_tests = [
+	[[0,0],[-1,0],[+2,0],[-1,-2],[+2,+1]],
+	[[0,0],[+2,0],[-1,0],[+2,-1],[-1,+2]],
+	[[0,0],[+1,0],[-2,0],[+1,+2],[-2,-1]],
+	[[0,0],[-2,0],[+1,0],[-2,+1],[+1,-2]]
+
+]
+var turn_right_tests = [
+	[[0,0],[-1,0],[-1,-1],[0,+2],[-1,+2]],
+	[[0,0],[+1,0],[+1,+1],[0,-2],[+1,-2]],
+	[[0,0],[+1,0],[+1,-1],[0,+2],[+1,+2]],
+	[[0,0],[-1,0],[-1,+1],[0,-2],[-1,-2]]
+]
+var turn_right_i_tests = [
+	[[0,0],[-2,0],[+1,0],[-2,+1],[+1,-2]],
+	[[0,0],[-1,0],[+2,0],[-1,-2],[+2,+1]],
+	[[0,0],[+2,0],[-1,0],[+2,-1],[-1,+2]],
+	[[0,0],[+1,0],[-2,0],[+1,+2],[-2,-1]]
+]
+
 func _ready() -> void:
 	unit = get_parent().unit
 	
 	chosen_piece = tetroid_types.pick_random()
+	
+	if chosen_piece == "I":
+		turn_left_tests = turn_left_i_tests
+		turn_right_tests = turn_right_i_tests
 	
 	var chosen_piece_positions = tetroid_type_positions[chosen_piece]
 
@@ -118,55 +150,183 @@ func check_down():
 			return true
 	return  false
 
+func move_left():
+	$Piece.move_left()
+	$Piece2.move_left()
+	$Piece3.move_left()
+	$Piece4.move_left()
+func move_right():
+	$Piece.move_right()
+	$Piece2.move_right()
+	$Piece3.move_right()
+	$Piece4.move_right()
+func move_down():
+	$Piece.move_down()
+	$Piece2.move_down()
+	$Piece3.move_down()
+	$Piece4.move_down()
+
 func _process(delta: float) -> void:
 	if falling :
 		if Input.is_action_just_pressed("move_left") and check_left():
-			$Piece.move_left()
-			$Piece2.move_left()
-			$Piece3.move_left()
-			$Piece4.move_left()
+			move_left()
+		
 		if Input.is_action_just_pressed("move_right") and check_right():
-			$Piece.move_right()
-			$Piece2.move_right()
-			$Piece3.move_right()
-			$Piece4.move_right()
+			move_right()
+		
+		if Input.is_action_pressed("move_down") and check_down():
+			if can_move_down:
+				move_down()
+				can_move_down = false
+				$DownInputTimer.start()
+		
+		if Input.is_action_just_pressed("drop"):
+			while check_down():
+				move_down()
+		
 		if Input.is_action_just_pressed("turn_left"):
 			var last_positions = tetroid_type_positions[chosen_piece][current_rotation]
 			
-			current_rotation -= 1
-			if current_rotation == -1:
-				current_rotation = 3
+			var new_rotation = current_rotation
+			new_rotation -= 1
+			if new_rotation == -1:
+				new_rotation = 3
 				
-			var new_positions = tetroid_type_positions[chosen_piece][current_rotation]
+			var new_positions = tetroid_type_positions[chosen_piece][new_rotation]
 			
-			$Piece.c += new_positions[0] - last_positions[0]
-			$Piece2.c += new_positions[1] - last_positions[1]
-			$Piece3.c += new_positions[2] - last_positions[2]
-			$Piece4.c += new_positions[3] - last_positions[3]
+			var transform_c_1 = $Piece.c + new_positions[0] - last_positions[0]
+			var transform_c_2 = $Piece2.c + new_positions[1] - last_positions[1]
+			var transform_c_3 = $Piece3.c + new_positions[2] - last_positions[2]
+			var transform_c_4 = $Piece4.c + new_positions[3] - last_positions[3]
 			
-			$Piece.position += (new_positions[0] - last_positions[0]) * unit
-			$Piece2.position += (new_positions[1] - last_positions[1]) * unit
-			$Piece3.position += (new_positions[2] - last_positions[2]) * unit
-			$Piece4.position += (new_positions[3] - last_positions[3]) * unit
+			var transform_p_1 = $Piece.position + ((new_positions[0] - last_positions[0]) * unit)
+			var transform_p_2 = $Piece2.position + ((new_positions[1] - last_positions[1]) * unit)
+			var transform_p_3 = $Piece3.position + ((new_positions[2] - last_positions[2]) * unit)
+			var transform_p_4 = $Piece4.position + ((new_positions[3] - last_positions[3]) * unit)
+			
+			#Run wall kick tests (make sure turning does not intersect with places pieces or the wall)
+			var can_turn = false
+			var current_tests = turn_left_tests[current_rotation]
+			
+			for i in current_tests:
+				var test_y_1 = transform_c_1.y + i[1]
+				var test_x_1 = transform_c_1.x + i[0]
+				var test_y_2 = transform_c_2.y + i[1]
+				var test_x_2 = transform_c_2.x + i[0]
+				var test_y_3 = transform_c_3.y + i[1]
+				var test_x_3 = transform_c_3.x + i[0]
+				var test_y_4 = transform_c_4.y + i[1]
+				var test_x_4 = transform_c_4.x + i[0]
+				
+				if (!(test_y_1 < 0 or test_y_2 < 0 or test_y_3 < 0 or test_y_4 < 0)
+				and !(test_y_1 > 19 or test_y_2 > 19 or test_y_3 > 19 or test_y_4 > 19)
+				and !(test_x_1 < 0 or test_x_2 < 0 or test_x_3 < 0 or test_x_4 < 0)
+				and !(test_x_1 > 9 or test_x_2 > 9 or test_x_3 > 9 or test_x_4 > 9)
+				and can_turn == false):
+					if !(piece_matrix[test_y_1][test_x_1] or piece_matrix[test_y_2][test_x_2]  or piece_matrix[test_y_3][test_x_3] or piece_matrix[test_y_4][test_x_4]):
+						transform_c_1.y = transform_c_1.y + i[1]
+						transform_c_1.x = transform_c_1.x + i[0]
+						transform_c_2.y = transform_c_2.y + i[1]
+						transform_c_2.x = transform_c_2.x + i[0]
+						transform_c_3.y = transform_c_3.y + i[1]
+						transform_c_3.x = transform_c_3.x + i[0]
+						transform_c_4.y = transform_c_4.y + i[1]
+						transform_c_4.x = transform_c_4.x + i[0]
+						
+						transform_p_1.y = transform_p_1.y + i[1] * unit
+						transform_p_1.x = transform_p_1.x + i[0] * unit
+						transform_p_2.y = transform_p_2.y + i[1] * unit
+						transform_p_2.x = transform_p_2.x + i[0] * unit
+						transform_p_3.y = transform_p_3.y + i[1] * unit
+						transform_p_3.x = transform_p_3.x + i[0] * unit
+						transform_p_4.y = transform_p_4.y + i[1] * unit
+						transform_p_4.x = transform_p_4.x + i[0] * unit
+						
+						$Piece.c = transform_c_1
+						$Piece2.c = transform_c_2
+						$Piece3.c = transform_c_3
+						$Piece4.c = transform_c_4
+						
+						$Piece.position = transform_p_1
+						$Piece2.position = transform_p_2
+						$Piece3.position = transform_p_3
+						$Piece4.position = transform_p_4
+						
+						current_rotation = new_rotation
+						
+						can_turn = true
 			
 		if Input.is_action_just_pressed("turn_right"):
 			var last_positions = tetroid_type_positions[chosen_piece][current_rotation]
 			
-			current_rotation += 1
-			if current_rotation == 4:
-				current_rotation = 0
+			var new_rotation = current_rotation
+			new_rotation += 1
+			if new_rotation == 4:
+				new_rotation = 0
 				
-			var new_positions = tetroid_type_positions[chosen_piece][current_rotation]
+			var new_positions = tetroid_type_positions[chosen_piece][new_rotation]
 			
-			$Piece.c += new_positions[0] - last_positions[0]
-			$Piece2.c += new_positions[1] - last_positions[1]
-			$Piece3.c += new_positions[2] - last_positions[2]
-			$Piece4.c += new_positions[3] - last_positions[3]
+			var transform_c_1 = $Piece.c + new_positions[0] - last_positions[0]
+			var transform_c_2 = $Piece2.c + new_positions[1] - last_positions[1]
+			var transform_c_3 = $Piece3.c + new_positions[2] - last_positions[2]
+			var transform_c_4 = $Piece4.c + new_positions[3] - last_positions[3]
 			
-			$Piece.position += (new_positions[0] - last_positions[0]) * unit
-			$Piece2.position += (new_positions[1] - last_positions[1]) * unit
-			$Piece3.position += (new_positions[2] - last_positions[2]) * unit
-			$Piece4.position += (new_positions[3] - last_positions[3]) * unit
+			var transform_p_1 = $Piece.position + ((new_positions[0] - last_positions[0]) * unit)
+			var transform_p_2 = $Piece2.position + ((new_positions[1] - last_positions[1]) * unit)
+			var transform_p_3 = $Piece3.position + ((new_positions[2] - last_positions[2]) * unit)
+			var transform_p_4 = $Piece4.position + ((new_positions[3] - last_positions[3]) * unit)
+			
+			#Run wall kick tests (make sure turning does not intersect with places pieces or the wall)
+			var can_turn = false
+			var current_tests = turn_right_tests[current_rotation]
+			
+			for i in current_tests:
+				var test_y_1 = transform_c_1.y + i[1]
+				var test_x_1 = transform_c_1.x + i[0]
+				var test_y_2 = transform_c_2.y + i[1]
+				var test_x_2 = transform_c_2.x + i[0]
+				var test_y_3 = transform_c_3.y + i[1]
+				var test_x_3 = transform_c_3.x + i[0]
+				var test_y_4 = transform_c_4.y + i[1]
+				var test_x_4 = transform_c_4.x + i[0]
+				
+				if (!(test_y_1 < 0 or test_y_2 < 0 or test_y_3 < 0 or test_y_4 < 0)
+				and !(test_y_1 > 19 or test_y_2 > 19 or test_y_3 > 19 or test_y_4 > 19)
+				and !(test_x_1 < 0 or test_x_2 < 0 or test_x_3 < 0 or test_x_4 < 0)
+				and !(test_x_1 > 9 or test_x_2 > 9 or test_x_3 > 9 or test_x_4 > 9)
+				and can_turn == false):
+					if !(piece_matrix[test_y_1][test_x_1] or piece_matrix[test_y_2][test_x_2]  or piece_matrix[test_y_3][test_x_3] or piece_matrix[test_y_4][test_x_4]):
+						transform_c_1.y = transform_c_1.y + i[1]
+						transform_c_1.x = transform_c_1.x + i[0]
+						transform_c_2.y = transform_c_2.y + i[1]
+						transform_c_2.x = transform_c_2.x + i[0]
+						transform_c_3.y = transform_c_3.y + i[1]
+						transform_c_3.x = transform_c_3.x + i[0]
+						transform_c_4.y = transform_c_4.y + i[1]
+						transform_c_4.x = transform_c_4.x + i[0]
+						
+						transform_p_1.y = transform_p_1.y + i[1] * unit
+						transform_p_1.x = transform_p_1.x + i[0] * unit
+						transform_p_2.y = transform_p_2.y + i[1] * unit
+						transform_p_2.x = transform_p_2.x + i[0] * unit
+						transform_p_3.y = transform_p_3.y + i[1] * unit
+						transform_p_3.x = transform_p_3.x + i[0] * unit
+						transform_p_4.y = transform_p_4.y + i[1] * unit
+						transform_p_4.x = transform_p_4.x + i[0] * unit
+						
+						$Piece.c = transform_c_1
+						$Piece2.c = transform_c_2
+						$Piece3.c = transform_c_3
+						$Piece4.c = transform_c_4
+						
+						$Piece.position = transform_p_1
+						$Piece2.position = transform_p_2
+						$Piece3.position = transform_p_3
+						$Piece4.position = transform_p_4
+						
+						current_rotation = new_rotation
+						
+						can_turn = true
 
 func _on_piece_stopped() -> void:
 	$FallTime.stop()
@@ -178,9 +338,9 @@ func _on_fall_time_timeout() -> void:
 	get_parent().new_piece = true
 	if falling:
 		if check_down():
-			$Piece.move_down()
-			$Piece2.move_down()
-			$Piece3.move_down()
-			$Piece4.move_down()
+			move_down()
 		else:
 			_on_piece_stopped()
+
+func _on_down_input_timer_timeout() -> void:
+	can_move_down = true

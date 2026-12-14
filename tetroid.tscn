@@ -18,8 +18,12 @@ script = ExtResource("1_cqt3l")
 wait_time = 0.5
 autostart = true
 
+[node name="DownInputTimer" type="Timer" parent="." unique_id=1420929110]
+wait_time = 0.04
+
 [connection signal="piece_stopped" from="Piece" to="." method="_on_piece_stopped"]
 [connection signal="piece_stopped" from="Piece2" to="." method="_on_piece_stopped"]
 [connection signal="piece_stopped" from="Piece3" to="." method="_on_piece_stopped"]
 [connection signal="piece_stopped" from="Piece4" to="." method="_on_piece_stopped"]
 [connection signal="timeout" from="FallTime" to="." method="_on_fall_time_timeout"]
+[connection signal="timeout" from="DownInputTimer" to="." method="_on_down_input_timer_timeout"]

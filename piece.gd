@@ -22,7 +22,7 @@ func move_right():
 	
 func _ready() -> void:
 	unit = get_parent().get_parent().unit
-	$UnitRect.size = Vector2(unit,unit)
+	#$TextureSprite.size = Vector2(unit,unit)
 
 func _process(_delta: float) -> void:
 	pass
