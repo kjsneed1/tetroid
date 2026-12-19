@@ -7,6 +7,4 @@
 script = ExtResource("1_3makh")
 
 [node name="TextureSprite" type="Sprite2D" parent="." unique_id=1103155806]
-position = Vector2(14.999999, 14.999999)
-scale = Vector2(0.11718749, 0.11718749)
 texture = ExtResource("2_hisf2")

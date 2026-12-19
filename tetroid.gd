@@ -7,6 +7,7 @@ var id
 var chosen_piece
 var unit
 var can_move_down = true
+var can_move_side = true
 
 var current_rotation = 0
 
@@ -97,8 +98,6 @@ var turn_right_i_tests = [
 func _ready() -> void:
 	unit = get_parent().unit
 	
-	chosen_piece = tetroid_types.pick_random()
-	
 	if chosen_piece == "I":
 		turn_left_tests = turn_left_i_tests
 		turn_right_tests = turn_right_i_tests
@@ -168,11 +167,25 @@ func move_down():
 
 func _process(delta: float) -> void:
 	if falling :
-		if Input.is_action_just_pressed("move_left") and check_left():
-			move_left()
+		if Input.is_action_pressed("move_left") and check_left():
+			if can_move_side:
+				move_left()
+				can_move_side = false
+				$SideInputTimer.start()
+				
+		if Input.is_action_just_released("move_left"):
+			can_move_side = true
+			$SideInputTimer.wait_time = 0.2
 		
-		if Input.is_action_just_pressed("move_right") and check_right():
-			move_right()
+		if Input.is_action_pressed("move_right") and check_right():
+			if can_move_side:
+				move_right()
+				can_move_side = false
+				$SideInputTimer.start()
+				
+		if Input.is_action_just_released("move_right"):
+			can_move_side = true
+			$SideInputTimer.wait_time = 0.2
 		
 		if Input.is_action_pressed("move_down") and check_down():
 			if can_move_down:
@@ -344,3 +357,9 @@ func _on_fall_time_timeout() -> void:
 
 func _on_down_input_timer_timeout() -> void:
 	can_move_down = true
+
+func _on_side_input_timer_timeout() -> void:
+	if can_move_side == false:
+		can_move_side = true
+		$SideInputTimer.wait_time = 0.05
+	

@@ -4,7 +4,9 @@ extends Node
 
 var num_pieces = 0
 
-var unit = 30
+var unit = 30.0
+
+var tetroid_types = ["I","L","J","O","T","S","Z"]
 
 var piece_matrix = [
 	[false,false,false,false,false,false,false,false,false,false],
@@ -31,16 +33,33 @@ var piece_matrix = [
 
 var full_row = [true,true,true,true,true,true,true,true,true,true]
 
+var future_tetroids = []
+
 func drop_new_tetroid():
 	var contPosition = $Container.position
 	var new_tetroid = tetroid_scene.instantiate()
 	new_tetroid.connect("tetroid_stopped", _on_tetroid_stopped)
 	new_tetroid.position = Vector2(contPosition.x + (unit * 3), contPosition.y)
+	new_tetroid.chosen_piece = future_tetroids.pop_front()
+	future_tetroids.append(tetroid_types.pick_random())
+	renderFutures()
 	add_child(new_tetroid)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var contPosition = $Container.position
 	$Container.size = Vector2(unit * 10, unit * 20)
+	$FutureContainer.size = Vector2(unit * 3.25, unit * 8)
+	$FutureContainer.position = Vector2(contPosition.x + (unit * 10.5), contPosition.y)
+	
+	$FutureTetroid.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 0.25))
+	$FutureTetroid2.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 1.75))
+	$FutureTetroid3.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 3.25))
+	$FutureTetroid4.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 4.75))
+	$FutureTetroid5.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 6.25))
+	
+	for i in 5:
+		future_tetroids.append(tetroid_types.pick_random())
 	drop_new_tetroid()
 
 
@@ -81,3 +100,10 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 			pass
 			
 		new_piece = false
+
+func renderFutures():
+	$FutureTetroid.setShape(future_tetroids[0])
+	$FutureTetroid2.setShape(future_tetroids[1])
+	$FutureTetroid3.setShape(future_tetroids[2])
+	$FutureTetroid4.setShape(future_tetroids[3])
+	$FutureTetroid5.setShape(future_tetroids[4])

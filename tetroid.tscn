@@ -19,7 +19,10 @@ wait_time = 0.5
 autostart = true
 
 [node name="DownInputTimer" type="Timer" parent="." unique_id=1420929110]
-wait_time = 0.04
+wait_time = 0.05
+
+[node name="SideInputTimer" type="Timer" parent="." unique_id=1396141763]
+wait_time = 0.2
 
 [connection signal="piece_stopped" from="Piece" to="." method="_on_piece_stopped"]
 [connection signal="piece_stopped" from="Piece2" to="." method="_on_piece_stopped"]
@@ -27,3 +30,4 @@ wait_time = 0.04
 [connection signal="piece_stopped" from="Piece4" to="." method="_on_piece_stopped"]
 [connection signal="timeout" from="FallTime" to="." method="_on_fall_time_timeout"]
 [connection signal="timeout" from="DownInputTimer" to="." method="_on_down_input_timer_timeout"]
+[connection signal="timeout" from="SideInputTimer" to="." method="_on_side_input_timer_timeout"]

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c7pm3seoqgof7"]
+
+[ext_resource type="Script" uid="uid://b5w1fpk05bx5" path="res://future_tetroid.gd" id="1_3lfl8"]
+[ext_resource type="PackedScene" uid="uid://c6qk3v4n81871" path="res://future_piece.tscn" id="2_3lfl8"]
+
+[node name="FutureTetroid" type="Node2D" unique_id=803366771]
+script = ExtResource("1_3lfl8")
+
+[node name="FuturePiece" parent="." unique_id=972216248 instance=ExtResource("2_3lfl8")]
+
+[node name="FuturePiece2" parent="." unique_id=287676130 instance=ExtResource("2_3lfl8")]
+
+[node name="FuturePiece3" parent="." unique_id=1485065040 instance=ExtResource("2_3lfl8")]
+
+[node name="FuturePiece4" parent="." unique_id=1328205132 instance=ExtResource("2_3lfl8")]

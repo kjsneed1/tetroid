@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c6qk3v4n81871"]
+
+[ext_resource type="Script" uid="uid://c2sisbc4c2hgh" path="res://future_piece.gd" id="1_qj61t"]
+[ext_resource type="Texture2D" uid="uid://u288umuns5kr" path="res://images/pieceTextures/Piece texture red.png" id="2_v6iqw"]
+
+[node name="FuturePiece" type="Node2D" unique_id=972216248]
+script = ExtResource("1_qj61t")
+
+[node name="TextureSprite" type="Sprite2D" parent="." unique_id=1103155806]
+position = Vector2(21.5, 21.5)
+scale = Vector2(0.16796875, 0.16796875)
+texture = ExtResource("2_v6iqw")

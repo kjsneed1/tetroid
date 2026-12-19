@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://itf3sbttkypa"]
+
+[ext_resource type="Script" uid="uid://cag26v14o36sw" path="res://play_space.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://c7pm3seoqgof7" path="res://future_tetroid.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://b4cg6u4rgwuct" path="res://tetroid.tscn" id="3_h2yge"]
+
+[node name="Main" type="Node" unique_id=518113384]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1237205622]
+offset_top = -3.0
+offset_right = 1282.0
+offset_bottom = 720.0
+color = Color(0.12955844, 0.12955847, 0.12955844, 1)
+
+[node name="PlaySpace" type="Node" parent="." unique_id=1083212389]
+script = ExtResource("2_0xm2m")
+tetroid_scene = ExtResource("3_h2yge")
+
+[node name="Container" type="ColorRect" parent="PlaySpace" unique_id=1412912779]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -300.0
+offset_right = 150.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043137256, 0.043137256, 0.043137256, 1)
+
+[node name="FutureContainer" type="ColorRect" parent="PlaySpace" unique_id=1910719770]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 165.0
+offset_top = -300.0
+offset_right = 260.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043137256, 0.043137256, 0.043137256, 1)
+
+[node name="FutureTetroid" parent="PlaySpace" unique_id=803366771 instance=ExtResource("3_1bvp3")]
+position = Vector2(813, 70)
+
+[node name="FutureTetroid2" parent="PlaySpace" unique_id=8673648 instance=ExtResource("3_1bvp3")]
+position = Vector2(813, 114)
+
+[node name="FutureTetroid3" parent="PlaySpace" unique_id=898492526 instance=ExtResource("3_1bvp3")]
+position = Vector2(813, 160)
+
+[node name="FutureTetroid4" parent="PlaySpace" unique_id=1039264118 instance=ExtResource("3_1bvp3")]
+position = Vector2(813, 204)
+
+[node name="FutureTetroid5" parent="PlaySpace" unique_id=329839154 instance=ExtResource("3_1bvp3")]
+position = Vector2(813, 249)
