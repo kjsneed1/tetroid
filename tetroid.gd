@@ -210,6 +210,7 @@ func _process(delta: float) -> void:
 			while check_down():
 				move_down()
 			falling = false
+			$GhostTetroid.queue_free()
 			tetroid_stopped.emit($Piece.c.x,$Piece.c.y,$Piece2.c.x,$Piece2.c.y,$Piece3.c.x,$Piece3.c.y,$Piece4.c.x,$Piece4.c.y)
 			
 		
@@ -364,7 +365,7 @@ func _process(delta: float) -> void:
 func _on_piece_stopped() -> void:
 	$FallTime.stop()
 	falling = false
-	
+	$GhostTetroid.queue_free()
 	tetroid_stopped.emit($Piece.c.x,$Piece.c.y,$Piece2.c.x,$Piece2.c.y,$Piece3.c.x,$Piece3.c.y,$Piece4.c.x,$Piece4.c.y)
 	
 func _on_fall_time_timeout() -> void:

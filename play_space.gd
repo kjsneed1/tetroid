@@ -81,8 +81,14 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 			
 			var current_pieces = get_tree().get_nodes_in_group("pieces")
 			
+			var next_piece = false
 			var pieces_to_clear = current_pieces.filter(func(piece): return piece.c.y == i)
-			pieces_to_clear.map(func(piece): piece.queue_free())
+			
+			for p in pieces_to_clear.size(): 
+				var piece = pieces_to_clear[pieces_to_clear.find_custom(func(px): return px.c.x == p)]
+				pieces_to_clear.erase(piece)
+				piece.queue_free()
+				await get_tree().create_timer(0.02).timeout
 			
 			current_pieces = get_tree().get_nodes_in_group("pieces")
 			var above_pieces = current_pieces.filter(func(piece): return piece.c.y < i)
@@ -97,7 +103,6 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 			print("Game over!")
 		else:
 			drop_new_tetroid()
-			pass
 			
 		new_piece = false
 
