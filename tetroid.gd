@@ -3,7 +3,6 @@ extends Node2D
 signal tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4)
 var falling = true
 var piece_matrix
-var id
 var chosen_piece
 var unit
 var can_move_down = true
@@ -134,9 +133,6 @@ func _ready() -> void:
 	
 	piece_matrix = get_parent().piece_matrix
 	
-	id = get_parent().num_pieces
-	get_parent().num_pieces += 1
-	
 func check_left():
 	return $Piece.c.x > 0 and !piece_matrix[$Piece.c.y][$Piece.c.x-1] and $Piece2.c.x > 0 and !piece_matrix[$Piece2.c.y][$Piece2.c.x-1] and $Piece3.c.x > 0 and !piece_matrix[$Piece3.c.y][$Piece3.c.x-1] and $Piece4.c.x > 0 and !piece_matrix[$Piece4.c.y][$Piece4.c.x-1]
 
@@ -149,16 +145,33 @@ func check_down():
 			return true
 	return  false
 
+func set_ghost():
+	$GhostTetroid/Piece.position = $Piece.position
+	$GhostTetroid/Piece2.position = $Piece2.position
+	$GhostTetroid/Piece3.position = $Piece3.position
+	$GhostTetroid/Piece4.position = $Piece4.position
+	
+	$GhostTetroid/Piece.c = $Piece.c
+	$GhostTetroid/Piece2.c = $Piece2.c
+	$GhostTetroid/Piece3.c = $Piece3.c
+	$GhostTetroid/Piece4.c = $Piece4.c
+	
+	$GhostTetroid.reset()
+
 func move_left():
 	$Piece.move_left()
 	$Piece2.move_left()
 	$Piece3.move_left()
 	$Piece4.move_left()
+	set_ghost()
+	
 func move_right():
 	$Piece.move_right()
 	$Piece2.move_right()
 	$Piece3.move_right()
 	$Piece4.move_right()
+	set_ghost()
+	
 func move_down():
 	$Piece.move_down()
 	$Piece2.move_down()
@@ -196,6 +209,9 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("drop"):
 			while check_down():
 				move_down()
+			falling = false
+			tetroid_stopped.emit($Piece.c.x,$Piece.c.y,$Piece2.c.x,$Piece2.c.y,$Piece3.c.x,$Piece3.c.y,$Piece4.c.x,$Piece4.c.y)
+			
 		
 		if Input.is_action_just_pressed("turn_left"):
 			var last_positions = tetroid_type_positions[chosen_piece][current_rotation]
@@ -266,6 +282,8 @@ func _process(delta: float) -> void:
 						$Piece4.position = transform_p_4
 						
 						current_rotation = new_rotation
+						
+						set_ghost()
 						
 						can_turn = true
 			
@@ -338,6 +356,8 @@ func _process(delta: float) -> void:
 						$Piece4.position = transform_p_4
 						
 						current_rotation = new_rotation
+						
+						set_ghost()
 						
 						can_turn = true
 

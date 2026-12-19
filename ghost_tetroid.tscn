@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://rhocfqkmyo7m"]
+
+[ext_resource type="Script" uid="uid://ctecsavv4uhp4" path="res://ghost_tetroid.gd" id="1_ox4nj"]
+[ext_resource type="PackedScene" uid="uid://bfdyyhvm423t4" path="res://ghost_piece.tscn" id="2_ox4nj"]
+
+[node name="GhostTetroid" type="Node2D" unique_id=803366771]
+script = ExtResource("1_ox4nj")
+
+[node name="Piece" parent="." unique_id=972216248 instance=ExtResource("2_ox4nj")]
+
+[node name="Piece2" parent="." unique_id=1669604032 instance=ExtResource("2_ox4nj")]
+
+[node name="Piece3" parent="." unique_id=1054739427 instance=ExtResource("2_ox4nj")]
+
+[node name="Piece4" parent="." unique_id=107691934 instance=ExtResource("2_ox4nj")]

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bfdyyhvm423t4"]
+
+[ext_resource type="Script" uid="uid://b8i8ahto2h5x4" path="res://ghost_piece.gd" id="1_olh3v"]
+[ext_resource type="Texture2D" uid="uid://u288umuns5kr" path="res://images/pieceTextures/Piece texture red.png" id="2_mtscy"]
+
+[node name="GhostPiece" type="Node2D" unique_id=972216248 groups=["pieces"]]
+script = ExtResource("1_olh3v")
+
+[node name="TextureSprite" type="Sprite2D" parent="." unique_id=1103155806]
+modulate = Color(1, 1, 1, 0.2784314)
+texture = ExtResource("2_mtscy")

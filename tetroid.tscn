@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://vk73ajo26kvw" path="res://tetroid.gd" id="1_cqt3l"]
 [ext_resource type="PackedScene" uid="uid://bn7rq6suy3abq" path="res://piece.tscn" id="1_ftj73"]
+[ext_resource type="PackedScene" uid="uid://rhocfqkmyo7m" path="res://ghost_tetroid.tscn" id="3_bjdya"]
 
 [node name="Tetroid" type="Node2D" unique_id=803366771]
 script = ExtResource("1_cqt3l")
@@ -23,6 +24,8 @@ wait_time = 0.05
 
 [node name="SideInputTimer" type="Timer" parent="." unique_id=1396141763]
 wait_time = 0.2
+
+[node name="GhostTetroid" parent="." unique_id=686021950 instance=ExtResource("3_bjdya")]
 
 [connection signal="piece_stopped" from="Piece" to="." method="_on_piece_stopped"]
 [connection signal="piece_stopped" from="Piece2" to="." method="_on_piece_stopped"]
