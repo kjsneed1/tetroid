@@ -37,10 +37,20 @@ var full_row = [true,true,true,true,true,true,true,true,true,true]
 
 var future_tetroids = []
 
+var score = 0
+
+var combo = -1
+
+func addScore(s):
+	score += s
+	$Score.text = str(score)
+
 func drop_new_tetroid():
 	var contPosition = $Container.position
 	var new_tetroid = tetroid_scene.instantiate()
 	new_tetroid.connect("tetroid_stopped", _on_tetroid_stopped)
+	new_tetroid.connect("soft_drop", _on_soft_drop)
+	new_tetroid.connect("hard_drop", _on_hard_drop)
 	new_tetroid.position = Vector2(contPosition.x + (unit * 3), contPosition.y)
 	new_tetroid.chosen_piece = future_tetroids.pop_front()
 	
@@ -87,7 +97,10 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 		piece_matrix[y3][x3] = true
 		piece_matrix[y4][x4] = true
 		
+		var num_rows = 0
 		while piece_matrix.has(full_row):
+			num_rows += 1
+			
 			var i = piece_matrix.find(full_row)
 			
 			var current_pieces = get_tree().get_nodes_in_group("pieces")
@@ -109,6 +122,24 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 				
 			while piece_matrix.size() < 20:
 				piece_matrix.push_front([false,false,false,false,false,false,false,false,false,false])
+				
+		if num_rows == 1:
+			addScore(100)
+		elif num_rows == 2:
+			addScore(300)
+		elif num_rows == 3:
+			addScore(500)
+		elif num_rows == 4:
+			addScore(800)
+			
+		if num_rows > 0:
+			combo += 1
+		else:
+			combo = -1	
+		
+		if combo > 0:
+			print(combo)
+			addScore(combo * 50)	
 
 		if piece_matrix[0][4]:
 			print("Game over!")
@@ -116,6 +147,12 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 			drop_new_tetroid()
 			
 		new_piece = false
+
+func _on_soft_drop() -> void:
+	addScore(1)
+	
+func _on_hard_drop() -> void:
+	addScore(2)
 
 func renderFutures():
 	$FutureTetroid.setShape(future_tetroids[0])

@@ -58,3 +58,25 @@ position = Vector2(813, 204)
 
 [node name="FutureTetroid5" parent="PlaySpace" unique_id=329839154 instance=ExtResource("3_1bvp3")]
 position = Vector2(813, 249)
+
+[node name="ScoreContainer" type="ColorRect" parent="PlaySpace" unique_id=1378841745]
+offset_left = 806.0
+offset_top = 317.0
+offset_right = 991.0
+offset_bottom = 387.0
+color = Color(0.043137256, 0.043137256, 0.043137256, 1)
+
+[node name="ScoreLabel" type="Label" parent="PlaySpace" unique_id=958228175]
+offset_left = 874.0
+offset_top = 318.0
+offset_right = 925.0
+offset_bottom = 341.0
+text = "SCORE"
+
+[node name="Score" type="Label" parent="PlaySpace" unique_id=1213203679]
+offset_left = 809.0
+offset_top = 348.0
+offset_right = 988.0
+offset_bottom = 371.0
+text = "0"
+horizontal_alignment = 1

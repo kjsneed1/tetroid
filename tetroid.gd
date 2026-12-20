@@ -1,6 +1,9 @@
 extends Node2D
 
 signal tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4)
+signal soft_drop()
+signal hard_drop()
+
 var falling = true
 var piece_matrix
 var chosen_piece
@@ -203,12 +206,14 @@ func _process(delta: float) -> void:
 		if Input.is_action_pressed("move_down") and check_down():
 			if can_move_down:
 				move_down()
+				soft_drop.emit()
 				can_move_down = false
 				$DownInputTimer.start()
 		
 		if Input.is_action_just_pressed("drop"):
 			while check_down():
 				move_down()
+				hard_drop.emit()
 			falling = false
 			$GhostTetroid.queue_free()
 			tetroid_stopped.emit($Piece.c.x,$Piece.c.y,$Piece2.c.x,$Piece2.c.y,$Piece3.c.x,$Piece3.c.y,$Piece4.c.x,$Piece4.c.y)
