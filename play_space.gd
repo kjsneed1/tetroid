@@ -8,6 +8,8 @@ var unit = 30.0
 
 var tetroid_types = ["I","L","J","O","T","S","Z"]
 
+var tetroid_bag = []
+
 var piece_matrix = [
 	[false,false,false,false,false,false,false,false,false,false],
 	[false,false,false,false,false,false,false,false,false,false],
@@ -41,7 +43,12 @@ func drop_new_tetroid():
 	new_tetroid.connect("tetroid_stopped", _on_tetroid_stopped)
 	new_tetroid.position = Vector2(contPosition.x + (unit * 3), contPosition.y)
 	new_tetroid.chosen_piece = future_tetroids.pop_front()
-	future_tetroids.append(tetroid_types.pick_random())
+	
+	var future_tetroid = tetroid_bag.pick_random()
+	future_tetroids.append(future_tetroid)
+	tetroid_bag.erase(future_tetroid)
+	if tetroid_bag == []:
+		tetroid_bag = tetroid_types.duplicate()
 	renderFutures()
 	add_child(new_tetroid)
 
@@ -58,8 +65,12 @@ func _ready() -> void:
 	$FutureTetroid4.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 4.75))
 	$FutureTetroid5.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 6.25))
 	
+	tetroid_bag = tetroid_types.duplicate()
+	
 	for i in 5:
-		future_tetroids.append(tetroid_types.pick_random())
+		var future_tetroid = tetroid_bag.pick_random()
+		future_tetroids.append(future_tetroid)
+		tetroid_bag.erase(future_tetroid)
 	drop_new_tetroid()
 
 

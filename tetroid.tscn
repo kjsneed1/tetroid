@@ -23,7 +23,7 @@ autostart = true
 wait_time = 0.05
 
 [node name="SideInputTimer" type="Timer" parent="." unique_id=1396141763]
-wait_time = 0.15
+wait_time = 0.2
 
 [node name="GhostTetroid" parent="." unique_id=686021950 instance=ExtResource("3_bjdya")]
 
