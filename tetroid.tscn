@@ -16,8 +16,7 @@ script = ExtResource("1_cqt3l")
 [node name="Piece4" parent="." unique_id=43469025 instance=ExtResource("1_ftj73")]
 
 [node name="FallTime" type="Timer" parent="." unique_id=1566043946]
-wait_time = 0.5
-autostart = true
+wait_time = 0.8
 
 [node name="DownInputTimer" type="Timer" parent="." unique_id=1420929110]
 wait_time = 0.05

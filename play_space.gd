@@ -41,9 +41,19 @@ var score = 0
 
 var combo = -1
 
+var level = 0
+
+var level_lines = 0
+
 func addScore(s):
 	score += s
 	$Score.text = str(score)
+	
+func checkLevelUp():
+	if level_lines >= 10 and level != 30:
+		level_lines = 0
+		level += 1
+		$Level.text = str(level)
 
 func drop_new_tetroid():
 	var contPosition = $Container.position
@@ -124,13 +134,13 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 				piece_matrix.push_front([false,false,false,false,false,false,false,false,false,false])
 				
 		if num_rows == 1:
-			addScore(100)
+			addScore(100 * (level + 1))
 		elif num_rows == 2:
-			addScore(300)
+			addScore(300 * (level + 1))
 		elif num_rows == 3:
-			addScore(500)
+			addScore(500 * (level + 1))
 		elif num_rows == 4:
-			addScore(800)
+			addScore(800 * (level + 1))
 			
 		if num_rows > 0:
 			combo += 1
@@ -139,8 +149,11 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 		
 		if combo > 0:
 			print(combo)
-			addScore(combo * 50)	
-
+			addScore(combo * 50 * (level + 1))	
+		
+		level_lines += num_rows
+		checkLevelUp()
+		
 		if piece_matrix[0][4]:
 			print("Game over!")
 		else:

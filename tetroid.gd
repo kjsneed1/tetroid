@@ -97,8 +97,15 @@ var turn_right_i_tests = [
 	[[0,0],[+1,0],[-2,0],[+1,+2],[-2,-1]]
 ]
 
+var level = 0
+var level_fall_time = [1.252,1.398,1.582,1.821,2.146,2.613,3.339,4.623,7.512,10.016,12.02,12.02,12.02,15.025,15.025,15.025,20.033,20.033,20.033,30.049,30.049,30.049,30.049,30.049,30.049,30.049,30.049,30.049,30.049,60.099]
+
 func _ready() -> void:
 	unit = get_parent().unit
+	level = get_parent().level
+	
+	$FallTime.wait_time = 1/level_fall_time[level]
+	$FallTime.start()
 	
 	if chosen_piece == "I":
 		turn_left_tests = turn_left_i_tests
