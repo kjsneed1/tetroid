@@ -101,11 +101,15 @@ var level = 0
 var level_fall_time = [1.252,1.398,1.582,1.821,2.146,2.613,3.339,4.623,7.512,10.016,12.02,12.02,12.02,15.025,15.025,15.025,20.033,20.033,20.033,30.049,30.049,30.049,30.049,30.049,30.049,30.049,30.049,30.049,30.049,60.099]
 
 func _ready() -> void:
+	
 	unit = get_parent().unit
 	level = get_parent().level
 	
 	$FallTime.wait_time = 1/level_fall_time[level]
 	$FallTime.start()
+	
+	$FinalInputTimer.wait_time = [$FallTime.wait_time * 0.8,0.25].max()
+	print($FinalInputTimer.wait_time)
 	
 	if chosen_piece == "I":
 		turn_left_tests = turn_left_i_tests
@@ -192,6 +196,7 @@ func _process(delta: float) -> void:
 	if falling :
 		if Input.is_action_pressed("move_left") and check_left():
 			if can_move_side:
+				finalMoveCheck()
 				move_left()
 				can_move_side = false
 				$SideInputTimer.start()
@@ -202,6 +207,7 @@ func _process(delta: float) -> void:
 		
 		if Input.is_action_pressed("move_right") and check_right():
 			if can_move_side:
+				finalMoveCheck()
 				move_right()
 				can_move_side = false
 				$SideInputTimer.start()
@@ -296,11 +302,14 @@ func _process(delta: float) -> void:
 						
 						current_rotation = new_rotation
 						
+						finalMoveCheck()
+						
 						set_ghost()
 						
 						can_turn = true
 			
 		if Input.is_action_just_pressed("turn_right"):
+			
 			var last_positions = tetroid_type_positions[chosen_piece][current_rotation]
 			
 			var new_rotation = current_rotation
@@ -370,23 +379,44 @@ func _process(delta: float) -> void:
 						
 						current_rotation = new_rotation
 						
+						finalMoveCheck()
+						
 						set_ghost()
 						
 						can_turn = true
 
-func _on_piece_stopped() -> void:
-	$FallTime.stop()
-	falling = false
-	$GhostTetroid.queue_free()
-	tetroid_stopped.emit($Piece.c.x,$Piece.c.y,$Piece2.c.x,$Piece2.c.y,$Piece3.c.x,$Piece3.c.y,$Piece4.c.x,$Piece4.c.y)
+var final_move = false
+var last_moves = 0
+
+func finalMoveCheck():
+	if final_move == true and last_moves <= 8:
+		$FinalInputTimer.stop()
+		$FinalInputTimer.start()
+		last_moves += 1
+
+func on_piece_stopped() -> void:
+	if !final_move:
+		final_move = true
+		$FinalInputTimer.start()
+		await $FinalInputTimer.timeout
+		if !check_down() && falling:
+			$FallTime.stop()
+			$GhostTetroid.queue_free()
+			falling = false
+			tetroid_stopped.emit($Piece.c.x,$Piece.c.y,$Piece2.c.x,$Piece2.c.y,$Piece3.c.x,$Piece3.c.y,$Piece4.c.x,$Piece4.c.y)
+		else:
+			last_moves = 0
+			final_move = false
+			$FinalInputTimer.wait_time *= 0.8
 	
 func _on_fall_time_timeout() -> void:
-	get_parent().new_piece = true
 	if falling:
 		if check_down():
 			move_down()
+			if !check_down():
+				on_piece_stopped()
 		else:
-			_on_piece_stopped()
+			on_piece_stopped()
 
 func _on_down_input_timer_timeout() -> void:
 	can_move_down = true
@@ -395,4 +425,3 @@ func _on_side_input_timer_timeout() -> void:
 	if can_move_side == false:
 		can_move_side = true
 		$SideInputTimer.wait_time = 0.05
-	

@@ -41,7 +41,7 @@ var score = 0
 
 var combo = -1
 
-var level = 0
+var level = 1
 
 var level_lines = 0
 
@@ -71,6 +71,7 @@ func drop_new_tetroid():
 		tetroid_bag = tetroid_types.duplicate()
 	renderFutures()
 	add_child(new_tetroid)
+	new_piece = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -84,6 +85,8 @@ func _ready() -> void:
 	$FutureTetroid3.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 3.25))
 	$FutureTetroid4.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 4.75))
 	$FutureTetroid5.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 6.25))
+	
+	$Level.text = str(level)
 	
 	tetroid_bag = tetroid_types.duplicate()
 	
@@ -132,7 +135,7 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 				
 			while piece_matrix.size() < 20:
 				piece_matrix.push_front([false,false,false,false,false,false,false,false,false,false])
-				
+		
 		if num_rows == 1:
 			addScore(100 * (level + 1))
 		elif num_rows == 2:
@@ -148,18 +151,17 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 			combo = -1	
 		
 		if combo > 0:
-			print(combo)
 			addScore(combo * 50 * (level + 1))	
 		
 		level_lines += num_rows
 		checkLevelUp()
 		
+		new_piece = false
+		
 		if piece_matrix[0][4]:
 			print("Game over!")
 		else:
 			drop_new_tetroid()
-			
-		new_piece = false
 
 func _on_soft_drop() -> void:
 	addScore(1)

@@ -1,6 +1,5 @@
 extends Node2D
 
-signal piece_stopped()
 var unit
 var c = Vector2(3,0)
 
