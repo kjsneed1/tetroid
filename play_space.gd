@@ -4,7 +4,7 @@ extends Node
 
 var num_pieces = 0
 
-var unit = 30.0
+var unit = 10.0
 
 var tetroid_types = ["I","L","J","O","T","S","Z"]
 
@@ -86,7 +86,24 @@ func _ready() -> void:
 	$FutureTetroid4.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 4.75))
 	$FutureTetroid5.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 6.25))
 	
+	$ScoreContainer.size = Vector2(unit * 6, unit * 2)
+	$ScoreContainer.position = Vector2(contPosition.x + (unit * 10.5), contPosition.y + (unit * 8.5))
+	$ScoreLabel.size = Vector2($ScoreContainer.size.x, unit)
+	$ScoreLabel.position = $ScoreContainer.position
+	$ScoreLabel.add_theme_font_size_override("font_size", (unit/2) + 1)
+	$Score.size = Vector2($ScoreContainer.size.x, unit)
+	$Score.position = Vector2($ScoreContainer.position.x, $ScoreContainer.position.y + unit)
+	$Score.add_theme_font_size_override("font_size", (unit/2) + 1)
+	
+	$LevelContainer.size = Vector2(unit * 6, unit * 2)
+	$LevelContainer.position = Vector2(contPosition.x + (unit* 10.5), contPosition.y + (unit * 11))
+	$LevelLabel.size = Vector2($LevelContainer.size.x, unit)
+	$LevelLabel.position = $LevelContainer.position
+	$LevelLabel.add_theme_font_size_override("font_size", (unit/2) + 1)
+	$Level.size = Vector2($LevelContainer.size.x, unit)
+	$Level.position = Vector2($LevelContainer.position.x, $LevelContainer.position.y + unit)
 	$Level.text = str(level)
+	$Level.add_theme_font_size_override("font_size", (unit/2) + 1)
 	
 	tetroid_bag = tetroid_types.duplicate()
 	

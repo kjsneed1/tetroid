@@ -109,7 +109,6 @@ func _ready() -> void:
 	$FallTime.start()
 	
 	$FinalInputTimer.wait_time = [$FallTime.wait_time * 0.8,0.25].max()
-	print($FinalInputTimer.wait_time)
 	
 	if chosen_piece == "I":
 		turn_left_tests = turn_left_i_tests
@@ -227,6 +226,7 @@ func _process(delta: float) -> void:
 			while check_down():
 				move_down()
 				hard_drop.emit()
+			$FallTime.stop()
 			falling = false
 			$GhostTetroid.queue_free()
 			tetroid_stopped.emit($Piece.c.x,$Piece.c.y,$Piece2.c.x,$Piece2.c.y,$Piece3.c.x,$Piece3.c.y,$Piece4.c.x,$Piece4.c.y)
