@@ -96,7 +96,7 @@ func setShape(chosen_piece):
 	$FuturePiece3/TextureSprite.texture = texture
 	$FuturePiece4/TextureSprite.texture = texture
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 	
 func darken():

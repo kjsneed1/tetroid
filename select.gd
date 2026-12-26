@@ -7,7 +7,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_range_up") and get_line_edit().has_focus():
 		value += step
 	elif Input.is_action_just_pressed("ui_range_down") and get_line_edit().has_focus():

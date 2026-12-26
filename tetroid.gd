@@ -194,7 +194,7 @@ func move_down():
 	$Piece3.move_down()
 	$Piece4.move_down()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if falling :
 		if Input.is_action_pressed("move_left_" + player) and check_left():
 			if can_move_side:
