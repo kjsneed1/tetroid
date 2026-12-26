@@ -24,6 +24,9 @@ func _ready() -> void:
 	var texture_unit_ratio = unit/$TextureSprite.texture.get_width()
 	$TextureSprite.scale = Vector2(texture_unit_ratio,texture_unit_ratio)
 	$TextureSprite.position = Vector2(unit/2,unit/2)
+	
+func darken():
+	$TextureSprite.modulate = Color("#323232")
 
 func _process(_delta: float) -> void:
 	pass

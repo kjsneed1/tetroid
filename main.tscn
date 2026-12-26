@@ -1,105 +1,249 @@
 [gd_scene format=3 uid="uid://itf3sbttkypa"]
 
-[ext_resource type="Script" uid="uid://cag26v14o36sw" path="res://play_space.gd" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://c7pm3seoqgof7" path="res://future_tetroid.tscn" id="3_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://b4cg6u4rgwuct" path="res://tetroid.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://bh4gviwki4rnn" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cbtc27l304d7e" path="res://play_space.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://d04v04jhy3js1" path="res://images/backgrounds/background1.png" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://cufh25dk8q68c" path="res://select.gd" id="4_1bvp3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxa6"]
+bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.20152658, 0.20152658, 0.20152652, 0.63529414)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
+bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
+bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
+bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
+bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kek77"]
+bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
 
 [node name="Main" type="Node" unique_id=518113384]
+script = ExtResource("1_0xm2m")
+playspace_scene = ExtResource("1_ig7tw")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1237205622]
+[node name="Background" type="TextureRect" parent="." unique_id=1399137832]
 offset_right = 1280.0
 offset_bottom = 720.0
-color = Color(0.12955844, 0.12955847, 0.12955844, 1)
+texture = ExtResource("3_h2yge")
+expand_mode = 1
 
-[node name="PlaySpace" type="Node" parent="." unique_id=1083212389]
-script = ExtResource("2_0xm2m")
-tetroid_scene = ExtResource("3_h2yge")
+[node name="TitleScreen" type="CanvasLayer" parent="." unique_id=2034882754]
 
-[node name="Container" type="ColorRect" parent="PlaySpace" unique_id=1412912779]
-anchors_preset = 8
+[node name="Title" type="Label" parent="TitleScreen" unique_id=1137641800]
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -300.0
-offset_right = 150.0
-offset_bottom = 300.0
+offset_left = -116.0
+offset_top = 183.0
+offset_right = 120.0
+offset_bottom = 265.0
 grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.043137256, 0.043137256, 0.043137256, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_efxa6")
+text = "TETROID"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="FutureContainer" type="ColorRect" parent="PlaySpace" unique_id=1910719770]
-anchors_preset = 8
+[node name="SinglePlayerButton" type="Button" parent="TitleScreen" unique_id=429963156]
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 165.0
-offset_top = -300.0
-offset_right = 260.0
-offset_bottom = -60.0
+offset_left = -116.0
+offset_top = 281.0
+offset_right = 121.0
+offset_bottom = 314.0
 grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.043137256, 0.043137256, 0.043137256, 1)
+focus_neighbor_bottom = NodePath("../MultiPlayerButton")
+theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1bvp3")
+text = "SINGLE PLAYER"
 
-[node name="FutureTetroid" parent="PlaySpace" unique_id=803366771 instance=ExtResource("3_1bvp3")]
-position = Vector2(813, 70)
+[node name="MultiPlayerButton" type="Button" parent="TitleScreen" unique_id=1707748195]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -118.0
+offset_top = 330.0
+offset_right = 121.0
+offset_bottom = 364.0
+grow_horizontal = 2
+focus_neighbor_top = NodePath("../SinglePlayerButton")
+theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1bvp3")
+text = "MULTIPLAYER"
 
-[node name="FutureTetroid2" parent="PlaySpace" unique_id=8673648 instance=ExtResource("3_1bvp3")]
-position = Vector2(813, 114)
+[node name="SinglePlayerScreen" type="CanvasLayer" parent="." unique_id=1676144340]
+visible = false
 
-[node name="FutureTetroid3" parent="PlaySpace" unique_id=898492526 instance=ExtResource("3_1bvp3")]
-position = Vector2(813, 160)
+[node name="VBoxContainer" type="VBoxContainer" parent="SinglePlayerScreen" unique_id=449926060]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -163.0
+offset_top = 206.0
+offset_right = 161.0
+offset_bottom = 415.0
+grow_horizontal = 2
+theme_override_constants/separation = 15
 
-[node name="FutureTetroid4" parent="PlaySpace" unique_id=1039264118 instance=ExtResource("3_1bvp3")]
-position = Vector2(813, 204)
-
-[node name="FutureTetroid5" parent="PlaySpace" unique_id=329839154 instance=ExtResource("3_1bvp3")]
-position = Vector2(813, 249)
-
-[node name="ScoreContainer" type="ColorRect" parent="PlaySpace" unique_id=1378841745]
-offset_left = 806.0
-offset_top = 317.0
-offset_right = 991.0
-offset_bottom = 387.0
-color = Color(0.043137256, 0.043137256, 0.043137256, 1)
-
-[node name="ScoreLabel" type="Label" parent="PlaySpace" unique_id=958228175]
-offset_left = 874.0
-offset_top = 318.0
-offset_right = 925.0
-offset_bottom = 341.0
-text = "SCORE"
+[node name="Title" type="Label" parent="SinglePlayerScreen/VBoxContainer" unique_id=11869606]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_efxa6")
+text = "SINGLE PLAYER"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Score" type="Label" parent="PlaySpace" unique_id=1213203679]
-offset_left = 809.0
-offset_top = 348.0
-offset_right = 988.0
-offset_bottom = 371.0
-text = "0"
+[node name="LevelContainer" type="HBoxContainer" parent="SinglePlayerScreen/VBoxContainer" unique_id=1423980155]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="LevelLabel" type="Label" parent="SinglePlayerScreen/VBoxContainer/LevelContainer" unique_id=797429688]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_4c57u")
+text = " Level"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="LevelContainer" type="ColorRect" parent="PlaySpace" unique_id=1038407572]
-offset_left = 806.0
-offset_top = 401.0
-offset_right = 991.0
-offset_bottom = 471.0
-color = Color(0.043137256, 0.043137256, 0.043137256, 1)
+[node name="LevelSelect" type="SpinBox" parent="SinglePlayerScreen/VBoxContainer/LevelContainer" unique_id=1470345849]
+layout_mode = 2
+focus_mode = 2
+theme_override_styles/up_background = SubResource("StyleBoxFlat_lquwl")
+theme_override_styles/up_background_disabled = SubResource("StyleBoxFlat_7mycd")
+theme_override_styles/down_background = SubResource("StyleBoxFlat_272bh")
+theme_override_styles/down_background_disabled = SubResource("StyleBoxFlat_5vw27")
+theme_override_styles/field_and_buttons_separator = SubResource("StyleBoxFlat_kek77")
+min_value = 1.0
+max_value = 15.0
+value = 1.0
+script = ExtResource("4_1bvp3")
 
-[node name="LevelLabel" type="Label" parent="PlaySpace" unique_id=617646931]
-offset_left = 874.0
-offset_top = 402.0
-offset_right = 925.0
-offset_bottom = 425.0
-text = "LEVEL"
+[node name="SinglePlayerPlay" type="Button" parent="SinglePlayerScreen/VBoxContainer" unique_id=1120373633]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1bvp3")
+text = "Play"
+
+[node name="BackButton" type="Button" parent="SinglePlayerScreen/VBoxContainer" unique_id=2102817412]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1bvp3")
+text = "Back"
+
+[node name="MultiPlayerScreen" type="CanvasLayer" parent="." unique_id=2122844940]
+visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MultiPlayerScreen" unique_id=17725319]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -133.0
+offset_top = 183.0
+offset_right = 161.5
+offset_bottom = 444.0
+grow_horizontal = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="MultiPlayerScreen/VBoxContainer" unique_id=1335786595]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_efxa6")
+text = "MULTIPLAYER"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Level" type="Label" parent="PlaySpace" unique_id=1594792573]
-offset_left = 809.0
-offset_top = 431.0
-offset_right = 988.0
-offset_bottom = 454.0
-text = "0"
+[node name="LevelContainer" type="HBoxContainer" parent="MultiPlayerScreen/VBoxContainer" unique_id=1201112612]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="LevelLabel" type="Label" parent="MultiPlayerScreen/VBoxContainer/LevelContainer" unique_id=1636392464]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_4c57u")
+text = " Level"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelSelect" type="SpinBox" parent="MultiPlayerScreen/VBoxContainer/LevelContainer" unique_id=1735210105]
+layout_mode = 2
+theme_override_styles/up_background = SubResource("StyleBoxFlat_lquwl")
+theme_override_styles/up_background_disabled = SubResource("StyleBoxFlat_7mycd")
+theme_override_styles/down_background = SubResource("StyleBoxFlat_272bh")
+theme_override_styles/down_background_disabled = SubResource("StyleBoxFlat_5vw27")
+theme_override_styles/field_and_buttons_separator = SubResource("StyleBoxFlat_kek77")
+min_value = 1.0
+max_value = 15.0
+value = 1.0
+script = ExtResource("4_1bvp3")
+
+[node name="PlayersContainer" type="HBoxContainer" parent="MultiPlayerScreen/VBoxContainer" unique_id=1327391029]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="PlayerSelectLabel" type="Label" parent="MultiPlayerScreen/VBoxContainer/PlayersContainer" unique_id=1524334089]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_4c57u")
+text = " Players"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerSelect" type="SpinBox" parent="MultiPlayerScreen/VBoxContainer/PlayersContainer" unique_id=34680212]
+layout_mode = 2
+theme_override_styles/up_background = SubResource("StyleBoxFlat_lquwl")
+theme_override_styles/up_background_disabled = SubResource("StyleBoxFlat_7mycd")
+theme_override_styles/down_background = SubResource("StyleBoxFlat_272bh")
+theme_override_styles/down_background_disabled = SubResource("StyleBoxFlat_5vw27")
+theme_override_styles/field_and_buttons_separator = SubResource("StyleBoxFlat_kek77")
+min_value = 2.0
+max_value = 4.0
+value = 2.0
+script = ExtResource("4_1bvp3")
+
+[node name="MultiPlayerPlay" type="Button" parent="MultiPlayerScreen/VBoxContainer" unique_id=508428711]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1bvp3")
+text = "Play"
+
+[node name="BackButton" type="Button" parent="MultiPlayerScreen/VBoxContainer" unique_id=1956239959]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1bvp3")
+text = "Back"
+
+[connection signal="pressed" from="TitleScreen/SinglePlayerButton" to="." method="_on_single_player_button_pressed"]
+[connection signal="pressed" from="TitleScreen/MultiPlayerButton" to="." method="_on_multi_player_button_pressed"]
+[connection signal="value_changed" from="SinglePlayerScreen/VBoxContainer/LevelContainer/LevelSelect" to="." method="_on_level_select_value_changed"]
+[connection signal="pressed" from="SinglePlayerScreen/VBoxContainer/SinglePlayerPlay" to="." method="_on_single_player_play_pressed"]
+[connection signal="pressed" from="SinglePlayerScreen/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="value_changed" from="MultiPlayerScreen/VBoxContainer/LevelContainer/LevelSelect" to="." method="_on_level_select_value_changed"]
+[connection signal="value_changed" from="MultiPlayerScreen/VBoxContainer/PlayersContainer/PlayerSelect" to="." method="_on_player_select_value_changed"]
+[connection signal="pressed" from="MultiPlayerScreen/VBoxContainer/MultiPlayerPlay" to="." method="_on_multi_player_play_pressed"]
+[connection signal="pressed" from="MultiPlayerScreen/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

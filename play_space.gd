@@ -4,7 +4,7 @@ extends Node
 
 var num_pieces = 0
 
-var unit = 10.0
+var unit: float = 30.0
 
 var tetroid_types = ["I","L","J","O","T","S","Z"]
 
@@ -45,6 +45,8 @@ var level = 1
 
 var level_lines = 0
 
+var player = 0
+
 func addScore(s):
 	score += s
 	$Score.text = str(score)
@@ -63,6 +65,7 @@ func drop_new_tetroid():
 	new_tetroid.connect("hard_drop", _on_hard_drop)
 	new_tetroid.position = Vector2(contPosition.x + (unit * 3), contPosition.y)
 	new_tetroid.chosen_piece = future_tetroids.pop_front()
+	new_tetroid.player = str(player)
 	
 	var future_tetroid = tetroid_bag.pick_random()
 	future_tetroids.append(future_tetroid)
@@ -86,7 +89,7 @@ func _ready() -> void:
 	$FutureTetroid4.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 4.75))
 	$FutureTetroid5.position = Vector2(contPosition.x + (unit * 10.75), contPosition.y + (unit * 6.25))
 	
-	$ScoreContainer.size = Vector2(unit * 6, unit * 2)
+	$ScoreContainer.size = Vector2(unit * 5, unit * 2)
 	$ScoreContainer.position = Vector2(contPosition.x + (unit * 10.5), contPosition.y + (unit * 8.5))
 	$ScoreLabel.size = Vector2($ScoreContainer.size.x, unit)
 	$ScoreLabel.position = $ScoreContainer.position
@@ -95,7 +98,7 @@ func _ready() -> void:
 	$Score.position = Vector2($ScoreContainer.position.x, $ScoreContainer.position.y + unit)
 	$Score.add_theme_font_size_override("font_size", (unit/2) + 1)
 	
-	$LevelContainer.size = Vector2(unit * 6, unit * 2)
+	$LevelContainer.size = Vector2(unit * 5, unit * 2)
 	$LevelContainer.position = Vector2(contPosition.x + (unit* 10.5), contPosition.y + (unit * 11))
 	$LevelLabel.size = Vector2($LevelContainer.size.x, unit)
 	$LevelLabel.position = $LevelContainer.position
@@ -129,13 +132,14 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 		
 		var num_rows = 0
 		while piece_matrix.has(full_row):
+			
 			num_rows += 1
+			Input.start_joy_vibration(player, (0.125 * num_rows) + 0.5, 0, 0.5)
 			
 			var i = piece_matrix.find(full_row)
 			
-			var current_pieces = get_tree().get_nodes_in_group("pieces")
+			var current_pieces = get_tree().get_nodes_in_group("pieces").filter(func(piece): return piece.get_parent().get_parent() == self)
 			
-			var next_piece = false
 			var pieces_to_clear = current_pieces.filter(func(piece): return piece.c.y == i)
 			
 			for p in pieces_to_clear.size(): 
@@ -144,7 +148,7 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 				piece.queue_free()
 				await get_tree().create_timer(0.02).timeout
 			
-			current_pieces = get_tree().get_nodes_in_group("pieces")
+			current_pieces = get_tree().get_nodes_in_group("pieces").filter(func(piece): return piece.get_parent().get_parent() == self)
 			var above_pieces = current_pieces.filter(func(piece): return piece.c.y < i)
 			above_pieces.map(func(piece): piece.move_down())
 			
@@ -176,7 +180,7 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 		new_piece = false
 		
 		if piece_matrix[0][4]:
-			print("Game over!")
+			gameOver()
 		else:
 			drop_new_tetroid()
 
@@ -192,3 +196,21 @@ func renderFutures():
 	$FutureTetroid3.setShape(future_tetroids[2])
 	$FutureTetroid4.setShape(future_tetroids[3])
 	$FutureTetroid5.setShape(future_tetroids[4])
+	
+func gameOver():
+	var current_pieces = get_tree().get_nodes_in_group("pieces").filter(func(piece): return piece.get_parent().get_parent() == self)
+	
+	$FutureTetroid.darken()
+	$FutureTetroid2.darken()
+	$FutureTetroid3.darken()
+	$FutureTetroid4.darken()
+	$FutureTetroid5.darken()
+	
+	for r in 20: 
+		var pieces = current_pieces.filter(func(py): return py.c.y == r)
+		for p in pieces:
+			p.darken()
+		
+		await get_tree().create_timer(0.02).timeout
+	
+	print("Game Over!")

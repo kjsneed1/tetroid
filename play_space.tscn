@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cbtc27l304d7e"]
+
+[ext_resource type="Script" uid="uid://cag26v14o36sw" path="res://play_space.gd" id="1_c1igl"]
+[ext_resource type="PackedScene" uid="uid://b4cg6u4rgwuct" path="res://tetroid.tscn" id="2_bgsv5"]
+[ext_resource type="PackedScene" uid="uid://c7pm3seoqgof7" path="res://future_tetroid.tscn" id="3_twxvh"]
+
+[node name="PlaySpace" type="Node2D" unique_id=110495767]
+script = ExtResource("1_c1igl")
+tetroid_scene = ExtResource("2_bgsv5")
+
+[node name="Container" type="ColorRect" parent="." unique_id=1618181077]
+offset_right = 300.0
+offset_bottom = 600.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+
+[node name="FutureContainer" type="ColorRect" parent="." unique_id=549816695]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 308.0
+offset_right = 403.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+
+[node name="FutureTetroid" parent="." unique_id=803366771 instance=ExtResource("3_twxvh")]
+position = Vector2(336, 2)
+
+[node name="FutureTetroid2" parent="." unique_id=302404037 instance=ExtResource("3_twxvh")]
+position = Vector2(336, 46)
+
+[node name="FutureTetroid3" parent="." unique_id=522207106 instance=ExtResource("3_twxvh")]
+position = Vector2(336, 91)
+
+[node name="FutureTetroid4" parent="." unique_id=50236306 instance=ExtResource("3_twxvh")]
+position = Vector2(336, 135)
+
+[node name="FutureTetroid5" parent="." unique_id=1586674206 instance=ExtResource("3_twxvh")]
+position = Vector2(336, 182)
+
+[node name="ScoreContainer" type="ColorRect" parent="." unique_id=1351014481]
+offset_left = 309.0
+offset_top = 254.0
+offset_right = 494.0
+offset_bottom = 324.0
+color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=825460401]
+offset_left = 377.0
+offset_top = 255.0
+offset_right = 428.0
+offset_bottom = 278.0
+text = "SCORE"
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="." unique_id=1744519974]
+offset_left = 312.0
+offset_top = 285.0
+offset_right = 491.0
+offset_bottom = 308.0
+text = "0"
+horizontal_alignment = 1
+
+[node name="LevelContainer" type="ColorRect" parent="." unique_id=1902974629]
+offset_left = 309.0
+offset_top = 338.0
+offset_right = 494.0
+offset_bottom = 408.0
+color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+
+[node name="LevelLabel" type="Label" parent="." unique_id=379711742]
+offset_left = 377.0
+offset_top = 339.0
+offset_right = 428.0
+offset_bottom = 362.0
+text = "LEVEL"
+horizontal_alignment = 1
+
+[node name="Level" type="Label" parent="." unique_id=1801737968]
+offset_left = 312.0
+offset_top = 368.0
+offset_right = 491.0
+offset_bottom = 391.0
+text = "0"
+horizontal_alignment = 1

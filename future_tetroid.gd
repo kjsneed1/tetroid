@@ -1,7 +1,5 @@
 extends Node2D
 
-var unit
-
 var tetroid_types = ["I","L","J","O","T","S","Z"]
 
 var tetroid_type_positions = {
@@ -60,7 +58,7 @@ var tetroid_type_colors = {
 }
 
 func _ready() -> void:
-	unit = get_parent().unit
+	pass
 
 func setShape(chosen_piece):
 	var chosen_piece_positions = tetroid_type_positions[chosen_piece]
@@ -100,3 +98,9 @@ func setShape(chosen_piece):
 
 func _process(delta: float) -> void:
 	pass
+	
+func darken():
+	$FuturePiece.darken()
+	$FuturePiece2.darken()
+	$FuturePiece3.darken()
+	$FuturePiece4.darken()
