@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b4cg6u4rgwuct" path="res://tetroid.tscn" id="2_bgsv5"]
 [ext_resource type="PackedScene" uid="uid://c7pm3seoqgof7" path="res://future_tetroid.tscn" id="3_twxvh"]
 
-[node name="PlaySpace" type="Node2D" unique_id=110495767]
+[node name="PlaySpace" type="Node2D" unique_id=110495767 groups=["play_spaces"]]
 script = ExtResource("1_c1igl")
 tetroid_scene = ExtResource("2_bgsv5")
 

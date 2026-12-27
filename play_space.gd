@@ -2,6 +2,8 @@ extends Node
 
 @export var tetroid_scene: PackedScene
 
+signal playspace_game_over(player, score)
+
 var num_pieces = 0
 
 var unit: float = 30.0
@@ -213,4 +215,4 @@ func gameOver():
 		
 		await get_tree().create_timer(0.02).timeout
 	
-	print("Game Over!")
+	playspace_game_over.emit(player, score)
