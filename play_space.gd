@@ -49,6 +49,9 @@ var level_lines = 0
 
 var player = 0
 
+var time = 0
+var run_time = true
+
 func addScore(s):
 	score += s
 	$Score.text = str(score)
@@ -101,7 +104,7 @@ func _ready() -> void:
 	$Score.add_theme_font_size_override("font_size", (unit/2) + 1)
 	
 	$LevelContainer.size = Vector2(unit * 5, unit * 2)
-	$LevelContainer.position = Vector2(contPosition.x + (unit* 10.5), contPosition.y + (unit * 11))
+	$LevelContainer.position = Vector2(contPosition.x + (unit * 10.5), contPosition.y + (unit * 11))
 	$LevelLabel.size = Vector2($LevelContainer.size.x, unit)
 	$LevelLabel.position = $LevelContainer.position
 	$LevelLabel.add_theme_font_size_override("font_size", (unit/2) + 1)
@@ -109,6 +112,16 @@ func _ready() -> void:
 	$Level.position = Vector2($LevelContainer.position.x, $LevelContainer.position.y + unit)
 	$Level.text = str(level)
 	$Level.add_theme_font_size_override("font_size", (unit/2) + 1)
+	
+	$TimeContainer.size = Vector2(unit * 5, unit * 2)
+	$TimeContainer.position = Vector2(contPosition.x + (unit * 10.5), contPosition.y + (unit * 13.5))
+	$TimeLabel.size = Vector2($TimeContainer.size.x, unit)
+	$TimeLabel.position = $TimeContainer.position
+	$TimeLabel.add_theme_font_size_override("font_size", (unit/2) + 1)
+	$Time.size = Vector2($TimeContainer.size.x, unit)
+	$Time.position = Vector2($TimeContainer.position.x, $TimeContainer.position.y + unit)
+	$Time.text = "00:00:00"
+	$Time.add_theme_font_size_override("font_size", (unit/2) + 1)
 	
 	tetroid_bag = tetroid_types.duplicate()
 	
@@ -121,7 +134,20 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	if run_time:
+		time += _delta
+		var seconds = floori(time) % 60
+		var minutes = floori(time / 60)
+		var milliseconds = floori((time - seconds - (minutes * 60)) * 100)
+		
+		milliseconds = str(milliseconds)
+		if milliseconds.length() == 1: milliseconds = "0" + milliseconds
+		seconds = str(seconds)
+		if seconds.length() == 1: seconds = "0" + seconds
+		minutes = str(minutes)
+		if minutes.length() == 1: minutes = "0" + minutes
+		
+		$Time.text = minutes + ":" + seconds + ":" + milliseconds
 
 var new_piece = true
 
@@ -200,6 +226,8 @@ func renderFutures():
 	$FutureTetroid5.setShape(future_tetroids[4])
 	
 func gameOver():
+	run_time = false
+	
 	var current_pieces = get_tree().get_nodes_in_group("pieces").filter(func(piece): return piece.get_parent().get_parent() == self)
 	
 	$FutureTetroid.darken()
@@ -207,6 +235,15 @@ func gameOver():
 	$FutureTetroid3.darken()
 	$FutureTetroid4.darken()
 	$FutureTetroid5.darken()
+	
+	var dimmed_font_color = Color("757575ff")
+	
+	$Score.add_theme_color_override("font_color", dimmed_font_color)
+	$ScoreLabel.add_theme_color_override("font_color", dimmed_font_color)
+	$Level.add_theme_color_override("font_color", dimmed_font_color)
+	$LevelLabel.add_theme_color_override("font_color", dimmed_font_color)
+	$Time.add_theme_color_override("font_color", dimmed_font_color)
+	$TimeLabel.add_theme_color_override("font_color", dimmed_font_color)
 	
 	for r in 20: 
 		var pieces = current_pieces.filter(func(py): return py.c.y == r)
