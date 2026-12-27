@@ -10,6 +10,7 @@ var chosen_piece
 var unit
 var can_move_down = true
 var can_move_side = true
+var can_play_move_sound = true
 
 var current_rotation = 0
 
@@ -198,28 +199,51 @@ func _process(_delta: float) -> void:
 	if falling :
 		if Input.is_action_pressed("move_left_" + player) and check_left():
 			if can_move_side:
+				if can_play_move_sound:
+					$MoveSound.pitch_scale = 1
+					$MoveSound.volume_db = 0
+					$MoveSound.play()
+					can_play_move_sound = false
+				else:
+					$MoveSound.pitch_scale = 0.9
+					$MoveSound.volume_db = -9
+					$MoveSound.play()
 				finalMoveCheck()
 				move_left()
 				can_move_side = false
 				$SideInputTimer.start()
 				
 		if Input.is_action_just_released("move_left_" + player):
+			can_play_move_sound = true
 			can_move_side = true
 			$SideInputTimer.wait_time = 0.2
 		
 		if Input.is_action_pressed("move_right_" + player) and check_right():
 			if can_move_side:
+				if can_play_move_sound:
+					$MoveSound.pitch_scale = 1
+					$MoveSound.volume_db = 0
+					$MoveSound.play()
+					can_play_move_sound = false
+				else:
+					$MoveSound.pitch_scale = 0.9
+					$MoveSound.volume_db = -9
+					$MoveSound.play()
 				finalMoveCheck()
 				move_right()
 				can_move_side = false
 				$SideInputTimer.start()
 				
 		if Input.is_action_just_released("move_right_" + player):
+			can_play_move_sound = true
 			can_move_side = true
 			$SideInputTimer.wait_time = 0.2
 		
 		if Input.is_action_pressed("move_down_" + player) and check_down():
 			if can_move_down:
+				$MoveSound.pitch_scale = 0.9
+				$MoveSound.volume_db = -9
+				$MoveSound.play()
 				move_down()
 				soft_drop.emit()
 				can_move_down = false
@@ -237,6 +261,8 @@ func _process(_delta: float) -> void:
 			
 		
 		if Input.is_action_just_pressed("turn_left_" + player):
+			$TurnSound.play()
+			
 			var last_positions = tetroid_type_positions[chosen_piece][current_rotation]
 			
 			var new_rotation = current_rotation
@@ -313,6 +339,7 @@ func _process(_delta: float) -> void:
 						can_turn = true
 			
 		if Input.is_action_just_pressed("turn_right_" + player):
+			$TurnSound.play()
 			
 			var last_positions = tetroid_type_positions[chosen_piece][current_rotation]
 			

@@ -158,6 +158,9 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 		piece_matrix[y3][x3] = true
 		piece_matrix[y4][x4] = true
 		
+		$DropSound.pitch_scale = [0.8,0.9,1.0,1.1,1.2,1.3].pick_random()
+		$DropSound.play()
+		
 		var num_rows = 0
 		while piece_matrix.has(full_row):
 			

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://vk73ajo26kvw" path="res://tetroid.gd" id="1_cqt3l"]
 [ext_resource type="PackedScene" uid="uid://bn7rq6suy3abq" path="res://piece.tscn" id="1_ftj73"]
 [ext_resource type="PackedScene" uid="uid://rhocfqkmyo7m" path="res://ghost_tetroid.tscn" id="3_bjdya"]
+[ext_resource type="AudioStream" uid="uid://ct4xjwiyxwalc" path="res://sounds/turn.ogg" id="4_cl5pk"]
+[ext_resource type="AudioStream" uid="uid://boytt2kbukel7" path="res://sounds/move.ogg" id="5_dq1it"]
 
 [node name="Tetroid" type="Node2D" unique_id=803366771]
 script = ExtResource("1_cqt3l")
@@ -27,6 +29,12 @@ wait_time = 0.2
 [node name="FinalInputTimer" type="Timer" parent="." unique_id=2047403509]
 
 [node name="GhostTetroid" parent="." unique_id=686021950 instance=ExtResource("3_bjdya")]
+
+[node name="TurnSound" type="AudioStreamPlayer" parent="." unique_id=1934206811]
+stream = ExtResource("4_cl5pk")
+
+[node name="MoveSound" type="AudioStreamPlayer" parent="." unique_id=379527127]
+stream = ExtResource("5_dq1it")
 
 [connection signal="timeout" from="FallTime" to="." method="_on_fall_time_timeout"]
 [connection signal="timeout" from="DownInputTimer" to="." method="_on_down_input_timer_timeout"]
