@@ -158,35 +158,44 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 		piece_matrix[y3][x3] = true
 		piece_matrix[y4][x4] = true
 		
-		$DropSound.pitch_scale = [0.8,0.9,1.0,1.1,1.2,1.3].pick_random()
+		$DropSound.pitch_scale = [1.0,1.1,1.2,1.3].pick_random()
 		$DropSound.play()
 		
 		var num_rows = 0
-		while piece_matrix.has(full_row):
+		if piece_matrix.has(full_row):
+			$ScoreSound.play()
 			
-			num_rows += 1
-			Input.start_joy_vibration(player, (0.125 * num_rows) + 0.5, 0, 0.5)
 			
-			var i = piece_matrix.find(full_row)
+			var full_rows_indexes = []
+			var curr = 0
+			while piece_matrix.find(full_row,curr) != -1:
+				var i = piece_matrix.find(full_row,curr)
+				full_rows_indexes.push_back(i)
+				curr = i + 1
+				
+			num_rows = full_rows_indexes.size()
+			
+			Input.start_joy_vibration(player, (0.125 * num_rows) + 0.5, 0, 0.75)
 			
 			var current_pieces = get_tree().get_nodes_in_group("pieces").filter(func(piece): return piece.get_parent().get_parent() == self)
 			
-			var pieces_to_clear = current_pieces.filter(func(piece): return piece.c.y == i)
-			
-			for p in pieces_to_clear.size(): 
-				var piece = pieces_to_clear[pieces_to_clear.find_custom(func(px): return px.c.x == p)]
-				pieces_to_clear.erase(piece)
-				piece.queue_free()
-				await get_tree().create_timer(0.02).timeout
-			
-			current_pieces = get_tree().get_nodes_in_group("pieces").filter(func(piece): return piece.get_parent().get_parent() == self)
-			var above_pieces = current_pieces.filter(func(piece): return piece.c.y < i)
-			above_pieces.map(func(piece): piece.move_down())
-			
-			piece_matrix.remove_at(i)
+			for x in 10:
+				for y in full_rows_indexes:
+					print(x,y)
+					var piece = current_pieces.filter(func(p): return p.c.x == x and p.c.y == y)[0]
+					piece.queue_free()
+					current_pieces.erase(piece)
+				await get_tree().create_timer(0.025).timeout
 				
-			while piece_matrix.size() < 20:
-				piece_matrix.push_front([false,false,false,false,false,false,false,false,false,false])
+			for i in full_rows_indexes:
+				current_pieces = get_tree().get_nodes_in_group("pieces").filter(func(piece): return piece.get_parent().get_parent() == self)
+				var above_pieces = current_pieces.filter(func(piece): return piece.c.y < i)
+				above_pieces.map(func(piece): piece.move_down())
+				piece_matrix.remove_at(i)
+					
+				while piece_matrix.size() < 20:
+					piece_matrix.push_front([false,false,false,false,false,false,false,false,false,false])
+			
 		
 		if num_rows == 1:
 			addScore(100 * (level + 1))
@@ -210,7 +219,7 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 		
 		new_piece = false
 		
-		if piece_matrix[0][4]:
+		if piece_matrix[0][3] || piece_matrix[0][4] || piece_matrix[0][5] || piece_matrix[0][6]:
 			gameOver()
 		else:
 			drop_new_tetroid()

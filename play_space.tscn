@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b4cg6u4rgwuct" path="res://tetroid.tscn" id="2_bgsv5"]
 [ext_resource type="PackedScene" uid="uid://c7pm3seoqgof7" path="res://future_tetroid.tscn" id="3_twxvh"]
 [ext_resource type="AudioStream" uid="uid://cwstr421gj8bh" path="res://sounds/drop.ogg" id="4_bgsv5"]
+[ext_resource type="AudioStream" uid="uid://bjuwmqd4b36j0" path="res://sounds/score.ogg" id="5_twxvh"]
 
 [node name="PlaySpace" type="Node2D" unique_id=110495767 groups=["play_spaces"]]
 script = ExtResource("1_c1igl")
@@ -115,3 +116,6 @@ horizontal_alignment = 1
 
 [node name="DropSound" type="AudioStreamPlayer" parent="." unique_id=1132457095]
 stream = ExtResource("4_bgsv5")
+
+[node name="ScoreSound" type="AudioStreamPlayer" parent="." unique_id=100256823]
+stream = ExtResource("5_twxvh")

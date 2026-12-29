@@ -205,8 +205,8 @@ func _process(_delta: float) -> void:
 					$MoveSound.play()
 					can_play_move_sound = false
 				else:
-					$MoveSound.pitch_scale = 0.9
-					$MoveSound.volume_db = -9
+					$MoveSound.pitch_scale = 1
+					$MoveSound.volume_db = -8
 					$MoveSound.play()
 				finalMoveCheck()
 				move_left()
@@ -226,8 +226,8 @@ func _process(_delta: float) -> void:
 					$MoveSound.play()
 					can_play_move_sound = false
 				else:
-					$MoveSound.pitch_scale = 0.9
-					$MoveSound.volume_db = -9
+					$MoveSound.pitch_scale = 1
+					$MoveSound.volume_db = -8
 					$MoveSound.play()
 				finalMoveCheck()
 				move_right()
@@ -242,7 +242,7 @@ func _process(_delta: float) -> void:
 		if Input.is_action_pressed("move_down_" + player) and check_down():
 			if can_move_down:
 				$MoveSound.pitch_scale = 0.9
-				$MoveSound.volume_db = -9
+				$MoveSound.volume_db = -8
 				$MoveSound.play()
 				move_down()
 				soft_drop.emit()

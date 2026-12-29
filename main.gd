@@ -92,3 +92,4 @@ func _on_quit_button_pressed() -> void:
 		ps.queue_free()
 	
 	$TitleScreen.show()
+	$TitleScreen/PlayButton.grab_focus()
