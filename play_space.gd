@@ -198,13 +198,13 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 			
 		
 		if num_rows == 1:
-			addScore(100 * (level + 1))
+			addScore(100 * level)
 		elif num_rows == 2:
-			addScore(300 * (level + 1))
+			addScore(300 * level)
 		elif num_rows == 3:
-			addScore(500 * (level + 1))
+			addScore(500 * level)
 		elif num_rows == 4:
-			addScore(800 * (level + 1))
+			addScore(800 * level)
 			
 		if num_rows > 0:
 			combo += 1
