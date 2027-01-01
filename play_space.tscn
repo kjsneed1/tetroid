@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cag26v14o36sw" path="res://play_space.gd" id="1_c1igl"]
 [ext_resource type="PackedScene" uid="uid://b4cg6u4rgwuct" path="res://tetroid.tscn" id="2_bgsv5"]
+[ext_resource type="Texture2D" uid="uid://di07d7v1di3n7" path="res://images/UITextures/playspaceBackDefault.png" id="3_c5gy5"]
 [ext_resource type="PackedScene" uid="uid://c7pm3seoqgof7" path="res://future_tetroid.tscn" id="3_twxvh"]
 [ext_resource type="AudioStream" uid="uid://cwstr421gj8bh" path="res://sounds/drop.ogg" id="4_bgsv5"]
 [ext_resource type="AudioStream" uid="uid://bjuwmqd4b36j0" path="res://sounds/score.ogg" id="5_twxvh"]
@@ -10,12 +11,16 @@
 script = ExtResource("1_c1igl")
 tetroid_scene = ExtResource("2_bgsv5")
 
-[node name="Container" type="ColorRect" parent="." unique_id=1618181077]
+[node name="Container" type="ColorRect" parent="." unique_id=1497410371]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ContainerTexture" type="TextureRect" parent="." unique_id=415172060]
 offset_right = 300.0
-offset_bottom = 600.0
-size_flags_horizontal = 4
-size_flags_vertical = 4
-color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+offset_bottom = 572.72723
+texture = ExtResource("3_c5gy5")
+expand_mode = 1
 
 [node name="FutureContainer" type="ColorRect" parent="." unique_id=549816695]
 anchors_preset = 8

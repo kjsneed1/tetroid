@@ -2,17 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bh4gviwki4rnn" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cbtc27l304d7e" path="res://play_space.tscn" id="1_ig7tw"]
-[ext_resource type="Texture2D" uid="uid://d04v04jhy3js1" path="res://images/backgrounds/background1.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://c6e35tiox6jw7" path="res://images/backgrounds/background2.png" id="3_1bvp3"]
 [ext_resource type="Script" uid="uid://cufh25dk8q68c" path="res://select.gd" id="4_1bvp3"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxa6"]
-bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
+[ext_resource type="Texture2D" uid="uid://gsx6hsl3kcq" path="res://images/UITextures/logo.png" id="4_lquwl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
 bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
 bg_color = Color(0.20152658, 0.20152658, 0.20152652, 0.63529414)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxa6"]
+bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
 bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.63529414)
@@ -39,25 +40,10 @@ playspace_scene = ExtResource("1_ig7tw")
 [node name="Background" type="TextureRect" parent="." unique_id=1399137832]
 offset_right = 1280.0
 offset_bottom = 720.0
-texture = ExtResource("3_h2yge")
+texture = ExtResource("3_1bvp3")
 expand_mode = 1
 
 [node name="TitleScreen" type="CanvasLayer" parent="." unique_id=2034882754]
-
-[node name="Title" type="Label" parent="TitleScreen" unique_id=1137641800]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -116.0
-offset_top = 183.0
-offset_right = 120.0
-offset_bottom = 265.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_efxa6")
-text = "TETROID"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="PlayButton" type="Button" parent="TitleScreen" unique_id=1707748195]
 anchors_preset = 5
@@ -72,6 +58,18 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
 theme_override_styles/hover = SubResource("StyleBoxFlat_1bvp3")
 text = "PLAY
 "
+
+[node name="TextureRect" type="TextureRect" parent="TitleScreen" unique_id=68740003]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -249.6
+offset_top = 128.0
+offset_right = 249.59998
+offset_bottom = 245.0
+grow_horizontal = 2
+texture = ExtResource("4_lquwl")
+expand_mode = 1
 
 [node name="GameSetupScreen" type="CanvasLayer" parent="." unique_id=2122844940]
 visible = false

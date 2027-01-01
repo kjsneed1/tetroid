@@ -50,6 +50,7 @@ func _on_play_2_pressed() -> void:
 			new_playspace.unit = unit
 			new_playspace.level = starting_level
 			new_playspace.player = i
+			new_playspace.background_texture = i + 1
 			new_playspace.connect("playspace_game_over", _on_playspace_game_over)
 			add_child(new_playspace)
 

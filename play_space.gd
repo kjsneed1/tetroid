@@ -52,6 +52,15 @@ var player = 0
 var time = 0
 var run_time = true
 
+var background_texture = 0
+var backgrounds = [
+	'res://images/UITextures/playSpaceBackDefault.png',
+	'res://images/UITextures/playSpaceBackRed.png',
+	'res://images/UITextures/playSpaceBackBlue.png',
+	'res://images/UITextures/playSpaceBackGreen.png',
+	'res://images/UITextures/playSpaceBackYellow.png',
+]
+
 func addScore(s):
 	score += s
 	$Score.text = str(score)
@@ -85,6 +94,11 @@ func drop_new_tetroid():
 func _ready() -> void:
 	var contPosition = $Container.position
 	$Container.size = Vector2(unit * 10, unit * 20)
+	
+	$ContainerTexture.size = Vector2(unit * 11.7, unit * 21.6)
+	$ContainerTexture.position = Vector2(contPosition.x + (unit * -0.88), contPosition.y + (unit * -0.73))
+	$ContainerTexture.texture = load(backgrounds[background_texture])
+	
 	$FutureContainer.size = Vector2(unit * 3.25, unit * 8)
 	$FutureContainer.position = Vector2(contPosition.x + (unit * 10.5), contPosition.y)
 	
@@ -181,7 +195,6 @@ func _on_tetroid_stopped(x1,y1,x2,y2,x3,y3,x4,y4) -> void:
 			
 			for x in 10:
 				for y in full_rows_indexes:
-					print(x,y)
 					var piece = current_pieces.filter(func(p): return p.c.x == x and p.c.y == y)[0]
 					piece.queue_free()
 					current_pieces.erase(piece)
@@ -242,6 +255,13 @@ func gameOver():
 	
 	var current_pieces = get_tree().get_nodes_in_group("pieces").filter(func(piece): return piece.get_parent().get_parent() == self)
 	
+	for r in 20: 
+		var pieces = current_pieces.filter(func(py): return py.c.y == r)
+		for p in pieces:
+			p.darken()
+		
+		await get_tree().create_timer(0.02).timeout
+	
 	$FutureTetroid.darken()
 	$FutureTetroid2.darken()
 	$FutureTetroid3.darken()
@@ -257,11 +277,6 @@ func gameOver():
 	$Time.add_theme_color_override("font_color", dimmed_font_color)
 	$TimeLabel.add_theme_color_override("font_color", dimmed_font_color)
 	
-	for r in 20: 
-		var pieces = current_pieces.filter(func(py): return py.c.y == r)
-		for p in pieces:
-			p.darken()
-		
-		await get_tree().create_timer(0.02).timeout
+	$ContainerTexture.modulate = Color("#404040")
 	
 	playspace_game_over.emit(player, score)
